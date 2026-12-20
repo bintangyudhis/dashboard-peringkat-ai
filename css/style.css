@@ -779,3 +779,5 @@ html[data-theme="dark"] .kpi::before { opacity: 0.18; }
 }
 .footer a { color: #7dd3fc; }
 .footer-row { padding-block: 30px; }
+
+.footer, .footer p { color: #e0f2fe; }
