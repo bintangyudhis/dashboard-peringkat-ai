@@ -587,3 +587,77 @@ td.model { font-weight: 600; }
   height: 58px !important;
 }
 .provider-icon { margin-right: 8px !important; }
+
+
+/* Bagian temuan: panel langit berpola titik, kartu blob */
+.insights {
+  position: relative;
+  margin-top: 36px;
+  padding: 28px;
+  border-radius: 24px;
+  border: 1px solid var(--border);
+  background:
+    radial-gradient(circle at 88% -10%, rgba(56, 189, 248, 0.35), transparent 42%),
+    radial-gradient(circle at -6% 110%, rgba(45, 212, 191, 0.28), transparent 40%),
+    radial-gradient(rgba(2, 132, 199, 0.14) 1.2px, transparent 1.3px),
+    linear-gradient(160deg, #e0f2fe, #f0fdf9 70%);
+  background-size: auto, auto, 22px 22px, auto;
+  overflow: hidden;
+}
+html[data-theme="dark"] .insights {
+  background:
+    radial-gradient(circle at 88% -10%, rgba(56, 189, 248, 0.22), transparent 42%),
+    radial-gradient(circle at -6% 110%, rgba(45, 212, 191, 0.16), transparent 40%),
+    radial-gradient(rgba(125, 211, 252, 0.12) 1.2px, transparent 1.3px),
+    linear-gradient(160deg, #0c2d48, #0b1220 70%);
+  background-size: auto, auto, 22px 22px, auto;
+}
+.insights .section-title { position: relative; z-index: 1; }
+.insight-grid { position: relative; z-index: 1; }
+.insight {
+  position: relative;
+  border-top: 0;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 22px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(2, 132, 199, 0.10);
+}
+.insight::before {
+  content: "";
+  position: absolute;
+  top: -46px;
+  right: -46px;
+  width: 118px;
+  height: 118px;
+  border-radius: 42% 58% 63% 37% / 45% 42% 58% 55%;
+  background: #bae6fd;
+  opacity: 0.75;
+  transition: transform 0.45s ease;
+}
+.insight:nth-child(2)::before { background: #a5f3fc; }
+.insight:nth-child(3)::before { background: #99f6e4; }
+html[data-theme="dark"] .insight::before { opacity: 0.22; }
+.insight:hover::before { transform: rotate(28deg) scale(1.18); }
+.insight-icon {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 14px;
+  border-radius: 38% 62% 55% 45% / 48% 40% 60% 52%;
+  background: #0284c7;
+  color: #ffffff;
+  transition: transform 0.35s ease;
+}
+.insight:nth-child(2) .insight-icon { background: #0891b2; }
+.insight:nth-child(3) .insight-icon { background: #0f766e; }
+.insight:hover .insight-icon { transform: rotate(-8deg) scale(1.1); }
+.insight-icon svg { width: 25px; height: 25px; }
+.insight h3, .insight p { position: relative; z-index: 1; }
+@media (max-width: 640px) {
+  .insights { padding: 20px 16px; border-radius: 18px; }
+}
