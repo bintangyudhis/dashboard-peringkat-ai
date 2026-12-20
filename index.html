@@ -3,267 +3,174 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Model AI Frontier Desember 2026: Dashboard Visualisasi Data</title>
-  <meta name="description" content="Dashboard visualisasi peringkat model AI frontier Desember 2026 memakai Chart.js: rating LMArena, Intelligence Index Artificial Analysis, dan harga token.">
+  <title>Model AI mana yang paling bagus sekarang? Dashboard Visualisasi Data</title>
+  <meta name="description" content="Perbandingan model AI teratas per Desember 2026: rating pilihan orang di LMArena, skor tes benchmark, dan harga token. Tugas Visualisasi Data oleh Bintang Yudhistira.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23b45309'/%3E%3Crect x='7' y='16' width='4' height='9' fill='%23fff7ed'/%3E%3Crect x='14' y='11' width='4' height='14' fill='%23fff7ed'/%3E%3Crect x='21' y='6' width='4' height='19' fill='%23fff7ed'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Fira+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Fira+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231A2332'/%3E%3Crect x='6' y='16' width='5' height='10' fill='%23E8A33D'/%3E%3Crect x='14' y='10' width='5' height='16' fill='%23F6F4EE'/%3E%3Crect x='22' y='6' width='5' height='20' fill='%230E7C66'/%3E%3C/svg%3E">
 </head>
 <body>
-  <a class="skip-link" href="#konten">Lewati ke konten</a>
-
-  <header class="masthead">
-    <div class="wrap masthead-row">
-      <p class="masthead-brand"><span class="brand-mark" aria-hidden="true"></span> Data Desk</p>
-      <p class="masthead-meta">Tugas Visualisasi Data &middot; Chart.js &middot; Data per 18 sampai 19 Desember 2026</p>
-      <button id="themeToggle" class="theme-toggle" type="button" aria-pressed="false">
-        <span id="themeToggleLabel">Mode gelap</span>
-      </button>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <p class="topbar-note">Tugas Visualisasi Data &middot; data per 18 sampai 19 Desember 2026</p>
+      <button id="themeToggle" class="theme-toggle" type="button" aria-pressed="false">Mode gelap</button>
     </div>
   </header>
 
-  <main id="konten" class="wrap">
+  <main class="wrap">
     <section class="intro">
-      <h1>Peringkat model AI terbaik, Desember 2026</h1>
-      <p class="lede">
-        Dashboard ini menjawab satu pertanyaan: dari model AI yang ada sekarang,
-        mana yang paling bagus, dan bagus menurut ukuran apa? Datanya diambil
-        18 sampai 19 Desember 2026, lalu model-model itu dibandingkan dalam tiga hal:
-        disukai manusia atau tidak, pintar di tes benchmark atau tidak,
-        dan mahal atau murah harga pakainya.
+      <h1>Model AI mana yang paling bagus sekarang?</h1>
+      <p>
+        Di sini saya bandingkan model AI teratas per Desember 2026, misalnya GPT dari OpenAI,
+        Claude dari Anthropic, Gemini dari Google, sampai DeepSeek. Ada tiga hal yang saya lihat:
+        mana yang paling disukai orang, mana yang skor tesnya paling tinggi, dan mana yang
+        paling mahal kalau dipakai lewat API.
       </p>
-      <p class="source-line">
-        Dataset utama:
-        <a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener">LMArena Leaderboard Dataset di Hugging Face</a>
-        (CC BY 4.0, tanpa login). Pendukung:
-        <a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener">Artificial Analysis Leaderboard</a>.
+      <p>
+        Datanya bukan saya karang. Ratingnya dari
+        <a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener">LMArena Leaderboard Dataset</a>
+        di Hugging Face, isinya hasil orang mengadu jawaban dua model tanpa tahu namanya lalu
+        memilih yang lebih bagus. Skor tes dan harganya dari
+        <a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener">Artificial Analysis</a>.
+        Dua-duanya bisa dibuka tanpa login.
       </p>
+      <p>
+        Satu hal biar tidak salah paham: ini bukan seluruh model AI yang ada. Dataset LMArena
+        yang saya pakai isinya 431 model dari 55 organisasi. Yang saya tampilkan cuma potongannya,
+        10 model di bar chart, 50 teratas di pie chart, dan 12 model di tabel, karena kalau
+        431 model dimasukkan semua chart-nya tidak akan kebaca. Claude Opus yang sering disebut
+        orang ada di tabel, posisinya peringkat 8.
+      </p>
+      <ul class="ringkasan">
+        <li><strong>GPT-6.3 Astra</strong> peringkat 1 di LMArena, ratingnya 1.549,6 dari 4.143 suara.</li>
+        <li><strong>Claude Fable 5.2</strong> skor tesnya paling tinggi, 62 poin.</li>
+        <li><strong>70%</strong> dari 50 model teratas punyanya Anthropic, Google, dan OpenAI.</li>
+        <li><strong>83 dari 100</strong> model teratas lisensinya tertutup.</li>
+      </ul>
     </section>
 
-
-    <section class="insights explain" aria-label="Penjelasan dashboard">
-      <h2 class="section-title">Dashboard ini ngapain?</h2>
-      <div class="insight-grid">
-        <article class="insight">
-          <p class="insight-num">Datanya apa</p>
-          <h3>Dua sumber, dua cara menilai</h3>
-          <p><strong>LMArena</strong>: manusia mengadu jawaban dua model AI tanpa tahu namanya, lalu memilih yang lebih bagus. Hasilnya jadi rating, makin tinggi makin disukai. <strong>Artificial Analysis</strong>: model diuji lewat 9 tes benchmark (kerja kantoran, coding, sains, dan umum) jadi satu skor Intelligence Index, plus dicatat harga API per 1 juta token.</p>
-        </article>
-        <article class="insight">
-          <p class="insight-num">Yang dibandingkan apa</p>
-          <h3>Tiga pertanyaan, tiga chart</h3>
-          <p><strong>Bar chart</strong>: siapa paling pintar di tes, siapa paling disukai manusia, siapa paling mahal. <strong>Pie chart</strong>: perusahaan mana yang paling banyak modelnya di 50 besar. <strong>Line chart</strong>: rating model juara dari 2024 sampai 2026. Tabel di bawah merinci 12 model pilihan baris per baris.</p>
-        </article>
-        <article class="insight">
-          <p class="insight-num">AI apa saja yang masuk</p>
-          <h3>Dari GPT sampai DeepSeek</h3>
-          <p>OpenAI (GPT-6.3 Astra, GPT-6.2 Sol), Anthropic (Claude Fable, Opus, Sonnet), Google (Gemini Carbon, Neon, Helium), Meta (Muse Wonder), DeepSeek, Moonshot (Kimi), Z.ai (GLM), dan Mistral. Claude Opus memang terkenal, tapi di data ini Opus 5.5 hanya peringkat 8. Juaranya GPT-6.3 Astra menurut pilihan manusia, dan Claude Fable 5.2 menurut skor tes.</p>
-        </article>
+    <section class="chart-block" aria-label="Bar chart perbandingan model">
+      <h2 id="barTitle">Skor tes benchmark (Intelligence Index)</h2>
+      <p class="chart-sub">Tombolnya bisa diganti. Mau lihat skor tes, rating dari orang, atau harganya.</p>
+      <div class="segmented" role="group" aria-label="Pilih metrik bar chart">
+        <button type="button" class="seg-btn is-active" data-metric="index" aria-pressed="true">Skor tes</button>
+        <button type="button" class="seg-btn" data-metric="rating" aria-pressed="false">Rating orang</button>
+        <button type="button" class="seg-btn" data-metric="price" aria-pressed="false">Harga</button>
       </div>
+      <div class="chart-box chart-box-bar">
+        <canvas id="barChart" role="img" aria-label="Bar chart perbandingan model AI"></canvas>
+      </div>
+      <p class="chart-note" id="barNote">Skor gabungan dari 9 tes Artificial Analysis. Makin panjang bar-nya, makin tinggi skornya.</p>
     </section>
 
-    <section class="kpi-strip" aria-label="Angka kunci">
-      <div class="kpi">
-        <p class="kpi-label">Paling disukai manusia</p>
-        <p class="kpi-value">GPT-6.3 Astra</p>
-        <p class="kpi-note">Peringkat 1 LMArena, rating 1.549,6 dari 4.143 suara</p>
+    <section class="chart-block" aria-label="Pie chart komposisi perusahaan">
+      <h2>50 model teratas itu punyanya siapa saja?</h2>
+      <p class="chart-sub">Saya hitung dari 50 peringkat teratas di LMArena, lalu dikelompokkan per perusahaan.</p>
+      <div class="chart-box chart-box-pie">
+        <canvas id="pieChart" role="img" aria-label="Pie chart komposisi perusahaan di 50 model teratas"></canvas>
       </div>
-      <div class="kpi">
-        <p class="kpi-label">Skor tes tertinggi</p>
-        <p class="kpi-value">62 <span class="kpi-unit">poin</span></p>
-        <p class="kpi-note">Claude Fable 5.2 (Max), Intelligence Index v5.1</p>
-      </div>
-      <div class="kpi">
-        <p class="kpi-label">Dikuasai 3 perusahaan</p>
-        <p class="kpi-value">70<span class="kpi-unit">%</span></p>
-        <p class="kpi-note">35 dari 50 model milik Anthropic, Google, OpenAI</p>
-      </div>
-      <div class="kpi">
-        <p class="kpi-label">Model tertutup di top 100</p>
-        <p class="kpi-value">83 <span class="kpi-unit">model</span></p>
-        <p class="kpi-note">83 dari 100 model lisensinya proprietary (tertutup)</p>
-      </div>
+      <p class="chart-note">Anthropic 13 model, Google 12, OpenAI 10. Sisanya dibagi Meta, Z.ai, Moonshot AI, Alibaba, Xiaomi, dan xAI. Totalnya pas 50 model dari 9 perusahaan.</p>
     </section>
 
-    <section class="grid grid-main">
-      <article class="card card-bar">
-        <header class="card-head">
-          <div>
-            <p class="chart-kind">Bar Chart</p>
-            <h2 id="barTitle">Skor Intelligence Index v5.1 per model</h2>
-            <p class="chart-sub">Satu chart, tiga pertanyaan. Ganti tombolnya: siapa paling pintar di tes, siapa paling disukai manusia, siapa paling mahal.</p>
-          </div>
-          <div class="segmented" role="group" aria-label="Pilih metrik bar chart">
-            <button type="button" data-metric="aa" aria-pressed="true">Intelligence Index</button>
-            <button type="button" data-metric="arena" aria-pressed="false">Rating Arena</button>
-            <button type="button" data-metric="price" aria-pressed="false">Harga output</button>
-          </div>
-        </header>
-        <div class="chart-box chart-box-bar">
-          <canvas id="barChart" role="img" aria-label="Bar chart perbandingan antar model AI. Nilai lengkap tersedia pada tabel data di bawah."></canvas>
-        </div>
-        <p class="card-note" id="barNote"></p>
-      </article>
-
-      <article class="card card-pie">
-        <header class="card-head">
-          <div>
-            <p class="chart-kind">Pie Chart</p>
-            <h2>Komposisi perusahaan di top 50</h2>
-            <p class="chart-sub">Dari 50 model peringkat teratas, berapa model milik tiap perusahaan.</p>
-          </div>
-        </header>
-        <div class="chart-box chart-box-pie">
-          <canvas id="pieChart" role="img" aria-label="Pie chart komposisi perusahaan pada 50 model teratas LMArena: Anthropic 13, Google 12, OpenAI 10, Meta 6, sisanya 9 model dari lima perusahaan lain."></canvas>
-        </div>
-        <p class="card-note">Jumlah model tiap perusahaan pada 50 peringkat teratas kategori overall, snapshot 18 Desember 2026. Total 50 model dari 9 perusahaan.</p>
-      </article>
-    </section>
-
-    <section class="card card-line">
-      <header class="card-head">
-        <div>
-          <p class="chart-kind">Line Chart</p>
-          <h2>Tren rating model peringkat 1, Agustus 2024 sampai Desember 2026</h2>
-          <p class="chart-sub">Rating model juara pada tiap periode. Makin ke kanan, makin baru.</p>
-        </div>
-        <p class="line-delta">1.288,8 <span aria-hidden="true">&rarr;</span> 1.549,6 <span class="line-delta-note">(+260,8 poin)</span></p>
-      </header>
+    <section class="chart-block" aria-label="Line chart tren rating">
+      <div class="line-head">
+        <h2>Rating model juara dari tahun ke tahun</h2>
+        <p class="line-delta">1.288,8 &rarr; 1.549,6</p>
+      </div>
+      <p class="chart-sub">Tiap titik itu rating model peringkat 1 pada periode tersebut, dari Agustus 2024 sampai Desember 2026.</p>
       <div class="chart-box chart-box-line">
-        <canvas id="lineChart" role="img" aria-label="Line chart tren rating model peringkat satu LMArena dari 1288,8 pada Agustus 2024 naik menjadi 1549,6 pada Desember 2026, dengan kenaikan tajam pada pertengahan 2025."></canvas>
+        <canvas id="lineChart" role="img" aria-label="Line chart tren rating model peringkat 1"></canvas>
       </div>
-      <p class="card-note">
-        Titik adalah rating model peringkat 1 pada snapshot terakhir tiap periode (split full dataset LMArena).
-        Kenaikan tajam Maret ke Juni 2025 sebagian dipengaruhi perubahan metodologi: style control menjadi
-        default pada 16 Mei 2025 dengan penyesuaian offset skala. Jadi garis ini menunjukkan rating teratas
-        dari waktu ke waktu, bukan bukti murni kenaikan kemampuan sebesar itu.
-      </p>
+      <p class="chart-note">Lonjakan di pertengahan 2025 tidak murni karena modelnya makin pintar. LMArena mengubah cara hitungnya waktu itu, jadi angkanya ikut naik. Detailnya ada di bagian sumber di bawah.</p>
     </section>
 
-    <section class="insights" aria-label="Temuan utama">
-      <h2 class="section-title">Tiga temuan dari data</h2>
-      <div class="insight-grid">
-        <article class="insight">
-          <p class="insight-num">01</p>
-          <h3>Juara benchmark bukan juara pilihan manusia</h3>
-          <p>Claude Fable 5.2 memimpin Intelligence Index dengan 62 poin, tetapi di LMArena ia peringkat 6 (rating 1.506,6). GPT-6.3 Astra yang peringkat 1 Arena justru nomor dua di benchmark dengan 61 poin. Preferensi manusia dan skor tes mengukur hal yang berbeda.</p>
-        </article>
-        <article class="insight">
-          <p class="insight-num">02</p>
-          <h3>Tiga perusahaan menguasai papan atas</h3>
-          <p>Anthropic (13 model), Google (12), dan OpenAI (10) mengisi 35 dari 50 slot teratas. Model bukan proprietary seperti GLM-5.3 dan DeepSeek-V4-Pro (keduanya MIT) baru muncul di peringkat 31 dan 66.</p>
-        </article>
-        <article class="insight">
-          <p class="insight-num">03</p>
-          <h3>Yang termahal 33 kali lipat yang termurah</h3>
-          <p>Harga output Claude Fable 5.2 dan GPT-6.3 Astra sama-sama 40 dolar per 1 juta token. DeepSeek V4.1 Flash hanya 1,20 dolar, tetapi skor Intelligence Index-nya 38 berbanding 62. Murah dan pintar masih harus ditukar.</p>
-        </article>
+    <section class="chart-block" aria-label="Tabel data model">
+      <h2>Rinciannya, 12 model</h2>
+      <p class="chart-sub">Dari peringkat 1 sampai 66. Ada Claude Opus dan DeepSeek di sini. Bisa dicari, difilter per perusahaan, atau diurutkan.</p>
+      <div class="table-controls">
+        <label>
+          Cari model
+          <input id="searchInput" type="search" placeholder="misal: Opus, DeepSeek" autocomplete="off">
+        </label>
+        <label>
+          Perusahaan
+          <select id="orgFilter">
+            <option value="">Semua perusahaan</option>
+          </select>
+        </label>
+        <label>
+          Urutkan
+          <select id="sortSelect">
+            <option value="rank">Peringkat LMArena</option>
+            <option value="rating">Rating tertinggi</option>
+            <option value="index">Skor tes tertinggi</option>
+            <option value="price">Harga output termahal</option>
+          </select>
+        </label>
       </div>
-    </section>
-
-    <section class="card card-table">
-      <header class="card-head card-head-table">
-        <div>
-          <p class="chart-kind">Tabel Data</p>
-          <h2>12 model pilihan dari dataset</h2>
-            <p class="chart-sub">Dari peringkat 1 sampai 66, termasuk Claude Opus dan DeepSeek, supaya bisa dibandingkan baris per baris. Cari, filter, atau urutkan sesukamu.</p>
-        </div>
-        <div class="table-controls">
-          <label class="control">
-            <span>Cari model</span>
-            <input id="searchInput" type="search" placeholder="misal: Opus, DeepSeek" autocomplete="off">
-          </label>
-          <label class="control">
-            <span>Perusahaan</span>
-            <select id="providerSelect">
-              <option value="">Semua perusahaan</option>
-            </select>
-          </label>
-          <label class="control">
-            <span>Urutkan</span>
-            <select id="sortSelect">
-              <option value="rank">Peringkat Arena</option>
-              <option value="rating">Rating tertinggi</option>
-              <option value="aa">Intelligence Index tertinggi</option>
-              <option value="priceOut">Harga output termurah</option>
-              <option value="votes">Suara terbanyak</option>
-            </select>
-          </label>
-        </div>
-      </header>
-
-      <div class="table-scroll">
+      <div class="table-wrap">
         <table id="modelTable">
-          <caption class="sr-only">Tabel 12 model AI pilihan: peringkat, perusahaan, lisensi, rating LMArena, jumlah suara, skor Intelligence Index, dan harga token.</caption>
           <thead>
             <tr>
-              <th scope="col" class="num">Rank</th>
+              <th scope="col">Peringkat</th>
               <th scope="col">Model</th>
               <th scope="col">Perusahaan</th>
               <th scope="col">Lisensi</th>
-              <th scope="col" class="num">Rating Arena</th>
+              <th scope="col" class="num">Rating</th>
               <th scope="col" class="num">Suara</th>
-              <th scope="col" class="num">Intelligence Index</th>
-              <th scope="col" class="num">Harga in / out per 1 jt token</th>
+              <th scope="col" class="num">Skor tes</th>
+              <th scope="col" class="num">Harga per 1 jt token</th>
             </tr>
           </thead>
-          <tbody id="modelTableBody"></tbody>
+          <tbody id="tableBody"></tbody>
         </table>
-        <p id="tableEmpty" class="table-empty" hidden>Tidak ada model yang cocok dengan filter. Coba kosongkan pencarian atau pilih semua perusahaan.</p>
+        <p class="empty-state" id="emptyState" hidden>Tidak ada model yang cocok. Coba kata kunci lain.</p>
       </div>
-      <p class="card-note">
-        <span id="tableCount"></span>
-        Rating dan suara dari LMArena snapshot 18 Desember 2026. Intelligence Index dan harga dari Artificial Analysis v5.1.
-        Rating Claude Opus 5.5 memakai varian High, skor indeksnya memakai varian Max.
-        Tanda strip berarti sumber tidak mencantumkan nilai untuk varian tersebut.
-        Data mentah tabel ini tersedia sebagai <a href="data/dataset.csv" download>dataset.csv</a>.
-      </p>
+      <p class="chart-note"><span id="tableCount"></span> Rating dan suara dari LMArena snapshot 18 Desember 2026, skor tes dan harga dari Artificial Analysis. Tanda strip artinya sumbernya tidak mencantumkan nilai untuk varian itu. Data tabelnya juga ada sebagai <a href="data/dataset.csv" download>dataset.csv</a>.</p>
     </section>
 
-    <section class="method">
-      <h2 class="section-title">Metode dan sumber</h2>
-      <div class="method-grid">
-        <div>
-          <h3>Dataset utama</h3>
-          <p>
-            <a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener">LMArena Leaderboard Dataset</a>
-            di Hugging Face, lisensi CC BY 4.0, bisa dibuka tanpa login. Subset yang dipakai:
-            <a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest" target="_blank" rel="noopener">text_style_control, split latest</a>
-            untuk peringkat dan komposisi, split full untuk tren historis. Kolom yang digunakan:
-            model_name, organization, license, rating, vote_count, rank, category, leaderboard_publish_date.
-          </p>
-        </div>
-        <div>
-          <h3>Sumber pendukung</h3>
-          <p>
-            <a href="https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1" target="_blank" rel="noopener">Artificial Analysis Intelligence Index v5.1</a>
-            (19 Desember 2026) untuk skor benchmark dan
-            <a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener">leaderboard modelnya</a>
-            untuk harga list API per 1 juta token. Semua skor memakai satu versi indeks yang sama, v5.1, tidak dicampur versi lama.
-          </p>
-        </div>
-        <div>
-          <h3>Batasan yang perlu diketahui</h3>
-          <p>
-            Rating Arena adalah skor preferensi manusia dari pertarungan blind, bukan ukuran kecerdasan absolut.
-            Jumlah suara tiap model berbeda jauh, jadi rating model baru dengan suara sedikit lebih mudah berubah.
-            Harga adalah harga list saat snapshot diambil dan bisa berubah sewaktu-waktu.
-          </p>
-        </div>
-      </div>
+    <section class="temuan" aria-label="Kesimpulan dari data">
+      <h2>Yang kelihatan dari datanya</h2>
+      <p><strong>Juara tes belum tentu juara pilihan orang.</strong> Claude Fable 5.2 skor tesnya paling tinggi (62), tapi di LMArena dia cuma peringkat 6. Yang peringkat 1 malah GPT-6.3 Astra, skor tesnya nomor dua (61). Jadi dua ukuran ini memang mengukur hal yang beda.</p>
+      <p><strong>Papan atasnya dikuasai tiga perusahaan.</strong> Anthropic, Google, dan OpenAI mengisi 35 dari 50 slot teratas. Model berlisensi terbuka seperti GLM-5.3 dan DeepSeek-V4-Pro baru muncul di peringkat 31 dan 66.</p>
+      <p><strong>Yang paling bagus juga paling mahal.</strong> Claude Fable 5.2 dan GPT-6.3 Astra harga outputnya sama-sama 40 dolar per 1 juta token. DeepSeek V4.1 Flash cuma 1,2 dolar, tapi skor tesnya 38, jauh di bawah 62. Murah dan pintar, untuk sekarang, masih harus ditukar.</p>
+    </section>
+
+    <section class="sumber" aria-label="Sumber dan catatan">
+      <h2>Sumber dan catatan</h2>
+      <p>
+        <strong>Dataset utama:</strong>
+        <a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener">LMArena Leaderboard Dataset</a>
+        di Hugging Face, lisensi CC BY 4.0. Yang saya pakai subset text_style_control kategori
+        overall, snapshot 18 Desember 2026, isinya 431 model. Untuk tren tahunannya saya pakai
+        split full dari dataset yang sama.
+      </p>
+      <p>
+        <strong>Data pendukung:</strong>
+        <a href="https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1" target="_blank" rel="noopener">Artificial Analysis Intelligence Index v5.1</a>
+        (19 Desember 2026) untuk skor tes, dan
+        <a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener">leaderboard modelnya</a>
+        untuk harga API per 1 juta token. Semua skor dari versi indeks yang sama, tidak dicampur versi lama.
+      </p>
+      <p>
+        <strong>Catatan:</strong> rating LMArena itu skor kesukaan orang dari adu jawaban blind,
+        bukan ukuran kecerdasan mutlak. Jumlah suara tiap model beda jauh, jadi rating model baru
+        yang suaranya sedikit lebih gampang berubah. Harga yang dipakai harga list saat data
+        diambil, bisa berubah sewaktu-waktu. Rating Claude Opus 5.5 memakai varian High,
+        skor tesnya memakai varian Max, karena begitu yang dicantumkan sumbernya.
+      </p>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="wrap footer-row">
+    <div class="wrap footer-inner">
       <p>Dashboard Visualisasi Data oleh <strong>Bintang Yudhistira</strong></p>
-      <p>HTML, CSS, JavaScript, dan <a href="https://www.chartjs.org/" target="_blank" rel="noopener">Chart.js</a> &middot; Deploy: GitHub ke Vercel</p>
+      <p>HTML, CSS, JavaScript, dan <a href="https://www.chartjs.org" target="_blank" rel="noopener">Chart.js</a> &middot; kode di GitHub, deploy di Vercel</p>
     </div>
   </footer>
 
-  <!-- Chart.js 4.4.7 (MIT) disimpan lokal agar dashboard tetap jalan tanpa CDN -->
   <script src="js/vendor/chart.umd.min.js"></script>
   <script src="js/data.js"></script>
   <script src="js/app.js"></script>
