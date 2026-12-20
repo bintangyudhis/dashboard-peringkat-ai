@@ -3,18 +3,18 @@
    pre-emit critique: P5 H4 E5 S5 R5 V4 */
 
 :root {
-  --paper: #f4f6f8;
+  --paper: #eef6ff;
   --card: #ffffff;
   --ink: #111827;
   --ink-soft: #374151;
   --muted: #64748b;
-  --border: #e2e8f0;
-  --border-strong: #cbd5e1;
-  --accent: #2563eb;
-  --accent-soft: #eff6ff;
+  --border: #d7e7f7;
+  --border-strong: #b9d4ee;
+  --accent: #0284c7;
+  --accent-soft: #e0f2fe;
   --teal: #0f766e;
   --row-hover: #f8fafc;
-  --focus: #2563eb;
+  --focus: #0284c7;
   --shadow: 0 1px 2px rgba(26, 35, 50, 0.05);
   --font-body: "Fira Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "Fira Code", ui-monospace, "SF Mono", Consolas, monospace;
@@ -476,4 +476,66 @@ td.model { font-weight: 600; }
   .theme-toggle, .table-controls, .segmented { display: none; }
   body { background: #fff; }
   .card { box-shadow: none; break-inside: avoid; }
+}
+
+
+/* Hero ilustrasi + gerak halus, pola VeloStat dan AquaVista */
+.hero {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  margin: 6px 0 22px;
+  box-shadow: 0 10px 28px rgba(2, 132, 199, 0.16);
+}
+.hero-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: hero-drift 16s ease-in-out infinite alternate;
+}
+@keyframes hero-drift {
+  from { transform: scale(1) translateX(0); }
+  to { transform: scale(1.06) translateX(-1.2%); }
+}
+.hero-chip {
+  position: absolute;
+  margin: 0;
+  background: rgba(255, 255, 255, 0.92);
+  color: #0c2d48;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 7px 13px;
+  border-radius: 999px;
+  box-shadow: 0 4px 14px rgba(12, 45, 72, 0.18);
+  animation: chip-float 4s ease-in-out infinite;
+}
+.hero-chip-a { left: 18px; bottom: 18px; }
+.hero-chip-b { left: 18px; bottom: 62px; animation-delay: 1.4s; }
+@keyframes chip-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.kpi, .card, .insight {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.kpi:hover, .card:hover, .insight:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px rgba(2, 132, 199, 0.14);
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-img, .hero-chip { animation: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .kpi:hover, .card:hover, .insight:hover { transform: none; }
+}
+@media (max-width: 640px) {
+  .hero-chip { font-size: 0.75rem; padding: 5px 10px; }
+  .hero-chip-a { bottom: 10px; left: 10px; }
+  .hero-chip-b { bottom: 44px; left: 10px; }
 }
