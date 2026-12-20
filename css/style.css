@@ -863,3 +863,29 @@ html[data-theme="dark"] .hero-sub { color: #bae6fd; }
   .hero-sub { font-size: 0.9rem; margin-bottom: 14px; }
   .btn-primary, .btn-ghost { min-height: 40px; padding: 8px 16px; }
 }
+
+
+/* Tampilan HP: judul di atas gambar, tidak bertabrakan */
+@media (max-width: 760px) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+  }
+  html[data-theme="dark"] .hero { background: #0b1220; }
+  .hero::after { display: none; }
+  .hero-text {
+    position: static;
+    transform: none;
+    order: -1;
+    max-width: none;
+    padding: 22px 20px 6px;
+  }
+  .hero-img { width: 100%; height: auto; }
+  .bubble { display: none; }
+  .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .kpi { padding: 16px; }
+  .kpi-value { font-size: 1.35rem; }
+  .insight-grid { gap: 12px; }
+  .footer-row { flex-direction: column; align-items: flex-start; gap: 6px; }
+}
