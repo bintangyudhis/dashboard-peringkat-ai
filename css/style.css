@@ -889,3 +889,14 @@ html[data-theme="dark"] .hero-sub { color: #bae6fd; }
   .insight-grid { gap: 12px; }
   .footer-row { flex-direction: column; align-items: flex-start; gap: 6px; }
 }
+
+
+/* HP: gambar hero fokus ke robot, tidak gepeng */
+@media (max-width: 760px) {
+  .hero-img {
+    height: 240px;
+    object-fit: cover;
+    object-position: 76% 50%;
+    animation: none;
+  }
+}
