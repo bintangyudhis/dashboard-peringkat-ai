@@ -661,3 +661,121 @@ html[data-theme="dark"] .insight::before { opacity: 0.22; }
 @media (max-width: 640px) {
   .insights { padding: 20px 16px; border-radius: 18px; }
 }
+
+
+/* Latar, navbar, KPI, footer, dan strip logo tanpa celah kosong */
+body {
+  background:
+    radial-gradient(circle at 92% -4%, rgba(56, 189, 248, 0.30), transparent 34%),
+    radial-gradient(circle at -8% 32%, rgba(45, 212, 191, 0.20), transparent 30%),
+    radial-gradient(circle at 104% 68%, rgba(125, 211, 252, 0.22), transparent 32%),
+    radial-gradient(rgba(2, 132, 199, 0.07) 1.1px, transparent 1.2px),
+    linear-gradient(180deg, #dff1fe 0%, #eef6ff 34%, #f4fbf7 100%);
+  background-size: auto, auto, auto, 24px 24px, auto;
+  background-attachment: fixed;
+}
+html[data-theme="dark"] body {
+  background:
+    radial-gradient(circle at 92% -4%, rgba(56, 189, 248, 0.16), transparent 34%),
+    radial-gradient(circle at -8% 32%, rgba(45, 212, 191, 0.10), transparent 30%),
+    radial-gradient(rgba(125, 211, 252, 0.07) 1.1px, transparent 1.2px),
+    linear-gradient(180deg, #0c2d48 0%, #0b1220 55%);
+  background-size: auto, auto, 24px 24px, auto;
+  background-attachment: fixed;
+}
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-top: 0;
+  border-bottom: 1px solid rgba(125, 211, 252, 0.45);
+  background: rgba(240, 249, 255, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+html[data-theme="dark"] .masthead { background: rgba(11, 18, 32, 0.82); }
+.brand-mark {
+  background: linear-gradient(140deg, #0ea5e9, #0f766e);
+  border-radius: 38% 62% 55% 45% / 48% 40% 60% 52%;
+  animation: chip-float 4s ease-in-out infinite;
+}
+.masthead-nav { display: flex; gap: 4px; }
+.masthead-nav a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 7px 12px;
+  border-radius: 999px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.masthead-nav a:hover { background: #0284c7; color: #ffffff; }
+.theme-toggle { border-radius: 999px; }
+@media (max-width: 760px) { .masthead-nav, .masthead-meta { display: none; } }
+
+/* Strip logo: loop mulus tanpa celah */
+.logo-strip { mask-image: none; -webkit-mask-image: none; }
+.logo-track { gap: 0 !important; }
+.logo-item { margin-right: 18px; }
+
+/* KPI jadi kartu */
+.kpi-strip { border-block: 0; gap: 18px; }
+.kpi {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 20px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(2, 132, 199, 0.10);
+}
+.kpi + .kpi { border-left: 1px solid var(--border); }
+.kpi::before {
+  content: "";
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 104px;
+  height: 104px;
+  border-radius: 42% 58% 63% 37% / 45% 42% 58% 55%;
+  background: #bae6fd;
+  opacity: 0.7;
+  transition: transform 0.45s ease;
+}
+.kpi:nth-child(2)::before { background: #a5f3fc; }
+.kpi:nth-child(3)::before { background: #99f6e4; }
+.kpi:nth-child(4)::before { background: #bfdbfe; }
+html[data-theme="dark"] .kpi::before { opacity: 0.18; }
+.kpi:hover::before { transform: rotate(28deg) scale(1.18); }
+.kpi-icon {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 12px;
+  border-radius: 38% 62% 55% 45% / 48% 40% 60% 52%;
+  background: #0284c7;
+  color: #ffffff;
+  transition: transform 0.35s ease;
+}
+.kpi:nth-child(2) .kpi-icon { background: #0891b2; }
+.kpi:nth-child(3) .kpi-icon { background: #0f766e; }
+.kpi:nth-child(4) .kpi-icon { background: #2563eb; }
+.kpi:hover .kpi-icon { transform: rotate(-8deg) scale(1.1); }
+.kpi-label, .kpi-value, .kpi-note { position: relative; z-index: 1; }
+
+/* Footer panel navy */
+.footer {
+  margin-top: 44px;
+  background:
+    radial-gradient(circle at 90% -30%, rgba(56, 189, 248, 0.45), transparent 45%),
+    radial-gradient(rgba(125, 211, 252, 0.14) 1.1px, transparent 1.2px),
+    linear-gradient(150deg, #0c2d48, #082f49 60%, #134e4a);
+  background-size: auto, 22px 22px, auto;
+  color: #e0f2fe;
+  border-radius: 28px 28px 0 0;
+}
+.footer a { color: #7dd3fc; }
+.footer-row { padding-block: 30px; }
