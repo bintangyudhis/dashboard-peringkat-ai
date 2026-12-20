@@ -285,10 +285,20 @@
 
       const providerCell = document.createElement("td");
       providerCell.className = "provider";
-      const dot = document.createElement("span");
-      dot.className = "provider-dot";
-      dot.style.background = PROVIDER_COLORS[m.provider] || "#888";
-      providerCell.append(dot, document.createTextNode(m.provider));
+      if (PROVIDER_ICONS[m.provider]) {
+        const icon = document.createElement("img");
+        icon.className = "provider-icon";
+        icon.src = PROVIDER_ICONS[m.provider];
+        icon.alt = "";
+        icon.width = 18;
+        icon.height = 18;
+        providerCell.append(icon, document.createTextNode(m.provider));
+      } else {
+        const dot = document.createElement("span");
+        dot.className = "provider-dot";
+        dot.style.background = PROVIDER_COLORS[m.provider] || "#888";
+        providerCell.append(dot, document.createTextNode(m.provider));
+      }
 
       const licenseCell = document.createElement("td");
       const badge = document.createElement("span");
@@ -371,4 +381,24 @@
     });
   }, { threshold: 0.12 });
   targets.forEach(function (el) { io.observe(el); });
+})();
+
+
+// Angka KPI menghitung naik saat halaman dibuka.
+(function () {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.querySelectorAll(".kpi-value").forEach(function (el) {
+    var match = el.textContent.trim().match(/^(\d+)(.*)$/);
+    if (!match) return;
+    var target = parseInt(match[1], 10);
+    var suffix = el.innerHTML.slice(el.innerHTML.indexOf(match[1]) + match[1].length);
+    var start = null;
+    function step(ts) {
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / 1100, 1);
+      el.innerHTML = Math.round(target * (1 - Math.pow(1 - p, 3))) + suffix;
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  });
 })();
