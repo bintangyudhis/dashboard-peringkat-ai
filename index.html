@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Fira+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=5">
+  <link rel="stylesheet" href="css/style.css?v=6">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231A2332'/%3E%3Crect x='6' y='16' width='5' height='10' fill='%23E8A33D'/%3E%3Crect x='14' y='10' width='5' height='16' fill='%23F6F4EE'/%3E%3Crect x='22' y='6' width='5' height='20' fill='%230E7C66'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -23,7 +23,7 @@
         <a href="#tabel">Tabel</a>
         <a href="#sumber">Sumber</a>
       </nav>
-      <p class="masthead-meta">Tugas Visualisasi Data &middot; Chart.js &middot; Data per 18 sampai 19 Desember 2026</p>
+      <p class="masthead-meta">Data per 18 sampai 19 Desember 2026</p>
       <button id="themeToggle" class="theme-toggle" type="button" aria-pressed="false">
         <span id="themeToggleLabel">Mode gelap</span>
       </button>
@@ -31,28 +31,29 @@
   </header>
 
   <main id="konten" class="wrap">
-    <section class="intro">
-      <h1>Peringkat model AI terbaik, Desember 2026</h1>
-      <p class="lede">
-        Perbandingan model AI teratas per Desember 2026, dari GPT, Claude, dan Gemini
-        sampai DeepSeek. Yang dibandingkan rating pilihan orang di LMArena, skor tes
-        benchmark, dan harga tokennya.
-      </p>
-      <p class="source-line">
-        Dataset utama:
-        <a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener">LMArena Leaderboard Dataset di Hugging Face</a>
-        (CC BY 4.0, tanpa login). Pendukung:
-        <a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener">Artificial Analysis Leaderboard</a>.
-      </p>
-    </section>
 
 
 
 
     <section class="hero" aria-label="Ilustrasi adu model AI">
       <img class="hero-img" src="assets/hero-arena.webp" alt="Dua robot maskot beradu jawaban di arena, memperebutkan trofi" width="1536" height="512">
+
+      <div class="hero-text">
+        <p class="hero-kicker">LMArena &middot; Desember 2026</p>
+        <h1>Peringkat <span>Model AI</span></h1>
+        <p class="hero-sub">GPT, Claude, Gemini, sampai DeepSeek, dibandingkan dari rating pilihan orang, skor tes, dan harga tokennya.</p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#chart">Lihat chart</a>
+          <a class="btn-ghost" href="data/dataset.csv" download>Unduh CSV</a>
+        </div>
+      </div>
       <span class="bubble" style="left:8%;animation-delay:0s"></span><span class="bubble" style="left:22%;animation-delay:2.5s"></span><span class="bubble" style="left:38%;animation-delay:1.2s"></span><span class="bubble" style="left:55%;animation-delay:3.4s"></span><span class="bubble" style="left:70%;animation-delay:0.6s"></span><span class="bubble" style="left:86%;animation-delay:2.0s"></span>
     </section>
+
+    <p class="source-line hero-source">Dataset utama:
+        <a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener">LMArena Leaderboard Dataset di Hugging Face</a>
+        (CC BY 4.0, tanpa login). Pendukung:
+        <a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener">Artificial Analysis Leaderboard</a>.</p>
 
     <div class="logo-strip" aria-label="Perusahaan pembuat model yang dibandingkan">
       <div class="logo-track"><span class="logo-item"><img src="assets/icons/openai.svg" alt="OpenAI" width="30" height="30"></span><span class="logo-item"><img src="assets/icons/anthropic.svg" alt="Anthropic" width="30" height="30"></span><span class="logo-item"><img src="assets/icons/gemini.svg" alt="Google Gemini" width="30" height="30"></span><span class="logo-item"><img src="assets/icons/meta.svg" alt="Meta" width="30" height="30"></span><span class="logo-item"><img src="assets/icons/deepseek.svg" alt="DeepSeek" width="30" height="30"></span><span class="logo-item"><img src="assets/icons/moonshot.svg" alt="Moonshot AI" width="30" height="30"></span><span class="logo-item"><img src="assets/icons/mistral.svg" alt="Mistral" width="30" height="30"></span><span class="logo-item"><img src="assets/icons/xiaomi.svg" alt="Xiaomi" width="30" height="30"></span><span class="logo-item"><img src="assets/icons/xai.svg" alt="xAI" width="30" height="30"></span><span class="logo-item"><img src="assets/icons/openai.svg" alt="OpenAI" width="30" height="30"></span><span class="logo-item"><img src="assets/icons/anthropic.svg" alt="Anthropic" width="30" height="30"></span><span class="logo-item"><img src="assets/icons/gemini.svg" alt="Google Gemini" width="30" height="30"></span><span class="logo-item"><img src="assets/icons/meta.svg" alt="Meta" width="30" height="30"></span><span class="logo-item"><img src="assets/icons/deepseek.svg" alt="DeepSeek" width="30" height="30"></span><span class="logo-item"><img src="assets/icons/moonshot.svg" alt="Moonshot AI" width="30" height="30"></span><span class="logo-item"><img src="assets/icons/mistral.svg" alt="Mistral" width="30" height="30"></span><span class="logo-item"><img src="assets/icons/xiaomi.svg" alt="Xiaomi" width="30" height="30"></span><span class="logo-item"><img src="assets/icons/xai.svg" alt="xAI" width="30" height="30"></span><span class="logo-item"><img src="assets/icons/openai.svg" alt="OpenAI" width="30" height="30"></span><span class="logo-item"><img src="assets/icons/anthropic.svg" alt="Anthropic" width="30" height="30"></span><span class="logo-item"><img src="assets/icons/gemini.svg" alt="Google Gemini" width="30" height="30"></span><span class="logo-item"><img src="assets/icons/meta.svg" alt="Meta" width="30" height="30"></span><span class="logo-item"><img src="assets/icons/deepseek.svg" alt="DeepSeek" width="30" height="30"></span><span class="logo-item"><img src="assets/icons/moonshot.svg" alt="Moonshot AI" width="30" height="30"></span><span class="logo-item"><img src="assets/icons/mistral.svg" alt="Mistral" width="30" height="30"></span><span class="logo-item"><img src="assets/icons/xiaomi.svg" alt="Xiaomi" width="30" height="30"></span><span class="logo-item"><img src="assets/icons/xai.svg" alt="xAI" width="30" height="30"></span><span class="logo-item"><img src="assets/icons/openai.svg" alt="OpenAI" width="30" height="30"></span><span class="logo-item"><img src="assets/icons/anthropic.svg" alt="Anthropic" width="30" height="30"></span><span class="logo-item"><img src="assets/icons/gemini.svg" alt="Google Gemini" width="30" height="30"></span><span class="logo-item"><img src="assets/icons/meta.svg" alt="Meta" width="30" height="30"></span><span class="logo-item"><img src="assets/icons/deepseek.svg" alt="DeepSeek" width="30" height="30"></span><span class="logo-item"><img src="assets/icons/moonshot.svg" alt="Moonshot AI" width="30" height="30"></span><span class="logo-item"><img src="assets/icons/mistral.svg" alt="Mistral" width="30" height="30"></span><span class="logo-item"><img src="assets/icons/xiaomi.svg" alt="Xiaomi" width="30" height="30"></span><span class="logo-item"><img src="assets/icons/xai.svg" alt="xAI" width="30" height="30"></span></div>
@@ -254,7 +255,7 @@
   <footer class="footer">
     <div class="wrap footer-row">
       <p>Dashboard Visualisasi Data oleh <strong>Bintang Yudhistira</strong></p>
-      <p>HTML, CSS, JavaScript, dan <a href="https://www.chartjs.org/" target="_blank" rel="noopener">Chart.js</a> &middot; Deploy: GitHub ke Vercel</p>
+      <p>Datanya dari LMArena dan Artificial Analysis</p>
     </div>
   </footer>
 
