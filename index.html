@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Fira+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=4">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231A2332'/%3E%3Crect x='6' y='16' width='5' height='10' fill='%23E8A33D'/%3E%3Crect x='14' y='10' width='5' height='16' fill='%23F6F4EE'/%3E%3Crect x='22' y='6' width='5' height='20' fill='%230E7C66'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -17,6 +17,12 @@
   <header class="masthead">
     <div class="wrap masthead-row">
       <p class="masthead-brand"><span class="brand-mark" aria-hidden="true"></span> Data Desk</p>
+      <nav class="masthead-nav" aria-label="Bagian dashboard">
+        <a href="#konten">Overview</a>
+        <a href="#chart">Chart</a>
+        <a href="#tabel">Tabel</a>
+        <a href="#sumber">Sumber</a>
+      </nav>
       <p class="masthead-meta">Tugas Visualisasi Data &middot; Chart.js &middot; Data per 18 sampai 19 Desember 2026</p>
       <button id="themeToggle" class="theme-toggle" type="button" aria-pressed="false">
         <span id="themeToggleLabel">Mode gelap</span>
@@ -54,28 +60,32 @@
 
     <section class="kpi-strip" aria-label="Angka kunci">
       <div class="kpi">
+        <span class="kpi-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-9.3-9C1.3 7.9 3.3 4.5 6.6 4.5c2 0 3.9 1.1 5.4 3 1.5-1.9 3.4-3 5.4-3 3.3 0 5.3 3.4 3.9 7-1.8 4.4-9.3 9-9.3 9z"/></svg></span>
         <p class="kpi-label">Paling disukai manusia</p>
         <p class="kpi-value">GPT-6.3 Astra</p>
         <p class="kpi-note">Peringkat 1 LMArena, rating 1.549,6, dihitung dari 4.143 kali adu jawaban</p>
       </div>
       <div class="kpi">
+        <span class="kpi-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span>
         <p class="kpi-label">Skor tes tertinggi</p>
         <p class="kpi-value">62 <span class="kpi-unit">poin</span></p>
         <p class="kpi-note">Claude Fable 5.2 (Max), Intelligence Index v5.1</p>
       </div>
       <div class="kpi">
+        <span class="kpi-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-1.6 10H4.6L3 8z"/></svg></span>
         <p class="kpi-label">Dikuasai 3 perusahaan</p>
         <p class="kpi-value">70<span class="kpi-unit">%</span></p>
         <p class="kpi-note">35 dari 50 model milik Anthropic, Google, OpenAI</p>
       </div>
       <div class="kpi">
+        <span class="kpi-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
         <p class="kpi-label">Model tertutup di top 100</p>
         <p class="kpi-value">83 <span class="kpi-unit">model</span></p>
         <p class="kpi-note">83 dari 100 model lisensinya proprietary (tertutup)</p>
       </div>
     </section>
 
-    <section class="grid grid-main">
+    <section class="grid grid-main" id="chart">
       <article class="card card-bar">
         <header class="card-head">
           <div>
@@ -149,7 +159,7 @@
       </div>
     </section>
 
-    <section class="card card-table">
+    <section class="card card-table" id="tabel">
       <header class="card-head card-head-table">
         <div>
           <p class="chart-kind">Tabel Data</p>
@@ -208,7 +218,7 @@
       </p>
     </section>
 
-    <section class="method">
+    <section class="method" id="sumber">
       <h2 class="section-title">Sumber data</h2>
       <div class="method-grid">
         <div>
