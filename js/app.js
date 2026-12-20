@@ -9,8 +9,8 @@
   function themeColors() {
     const dark = document.documentElement.dataset.theme === "dark";
     return dark
-      ? { ink: "#edebe4", muted: "#9aa3b2", grid: "rgba(237,235,228,0.09)", card: "#1a2029", accent: "#e8a33d", teal: "#2fbfa3" }
-      : { ink: "#1a2332", muted: "#5d6879", grid: "rgba(26,35,50,0.08)", card: "#fffdf8", accent: "#b45309", teal: "#0e7c66" };
+      ? { ink: "#e5e7eb", muted: "#94a3b8", grid: "rgba(229,231,235,0.09)", card: "#111827", accent: "#60a5fa", teal: "#2dd4bf" }
+      : { ink: "#111827", muted: "#64748b", grid: "rgba(17,24,39,0.08)", card: "#ffffff", accent: "#2563eb", teal: "#0f766e" };
   }
 
   const hasChart = typeof Chart !== "undefined";
