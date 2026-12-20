@@ -41,11 +41,11 @@ const MODELS = [
 // Bar chart punya tiga metrik yang bisa diganti lewat segmented control.
 const BAR_METRICS = {
   aa: {
-    label: "Intelligence Index",
-    title: "Skor Intelligence Index v5.1 per model",
+    label: "Skor tes",
+    title: "Skor tes benchmark (Intelligence Index)",
     unit: "poin",
     axisMin: 0,
-    note: "Skor gabungan 9 evaluasi Artificial Analysis (knowledge work, coding, science, general). Sumbu mulai dari nol.",
+    note: "Skor gabungan dari 9 tes Artificial Analysis. Makin panjang bar-nya, makin tinggi skornya.",
     items: [
       { name: "Claude Fable 5.2 (Max)", provider: "Anthropic", value: 62 },
       { name: "GPT-6.3 Astra (Max)", provider: "OpenAI", value: 61 },
@@ -60,11 +60,11 @@ const BAR_METRICS = {
     ],
   },
   arena: {
-    label: "Rating Arena",
-    title: "Rating LMArena 10 model teratas",
+    label: "Rating",
+    title: "Rating dari pilihan orang di LMArena",
     unit: "rating",
     axisMin: 1450,
-    note: "Rating preferensi manusia dari pertarungan blind (Bradley-Terry), snapshot 18 Desember 2026. Sumbu dipotong mulai 1450 agar selisih terbaca, jadi panjang batang bukan proporsi nilai.",
+    note: "Rating dari adu jawaban blind di LMArena, snapshot 18 Desember 2026. Sumbu saya mulai dari 1.450 supaya selisihnya kelihatan, jadi jangan baca panjang bar-nya sebagai perbandingan mutlak.",
     items: [
       { name: "GPT-6.3 Astra (Max)", provider: "OpenAI", value: 1549.6 },
       { name: "Gemini 4 Carbon (High)", provider: "Google", value: 1527.0 },
@@ -80,10 +80,10 @@ const BAR_METRICS = {
   },
   price: {
     label: "Harga output",
-    title: "Harga output API per 1 juta token (USD)",
+    title: "Harga output per 1 juta token",
     unit: "USD",
     axisMin: 0,
-    note: "Harga list output per 1 juta token menurut Artificial Analysis. DeepSeek V4.1 Flash adalah model berbeda dari DeepSeek-V4-Pro pada tabel.",
+    note: "Harga list API dari Artificial Analysis, dalam dolar AS. Makin panjang bar-nya, makin mahal. DeepSeek V4.1 Flash di sini model yang berbeda dari DeepSeek-V4-Pro di tabel.",
     items: [
       { name: "Claude Fable 5.2 (Max)", provider: "Anthropic", value: 40 },
       { name: "GPT-6.3 Astra (Max)", provider: "OpenAI", value: 40 },
