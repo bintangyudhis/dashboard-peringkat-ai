@@ -1,9 +1,19 @@
 # Model AI Frontier, Desember 2026
 
-Dashboard visualisasi data berbasis web yang membandingkan model AI teratas
-(Claude Opus, GPT, Gemini, DeepSeek, dan lainnya) dari dua sudut pandang:
-rating preferensi manusia di LMArena dan skor benchmark Intelligence Index
-dari Artificial Analysis, lengkap dengan harga token API-nya.
+Dashboard visualisasi data berbasis web yang menjawab pertanyaan: dari model
+AI yang ada sekarang, mana yang paling bagus, dan bagus menurut ukuran apa?
+
+Model yang dibandingkan antara lain GPT dari OpenAI, Claude Fable, Opus, dan
+Sonnet dari Anthropic, Gemini dari Google, Muse dari Meta, DeepSeek, Kimi
+dari Moonshot, GLM dari Z.ai, dan Mistral. Claude Opus memang terkenal,
+tetapi pada data Desember 2026 ini Opus 5.5 hanya peringkat 8 di LMArena.
+Juaranya GPT-6.3 Astra menurut pilihan manusia dan Claude Fable 5.2 menurut
+skor tes benchmark.
+
+Tiga hal yang dibandingkan: disukai manusia atau tidak (rating LMArena,
+hasil adu jawaban dua model secara blind), pintar di tes benchmark atau
+tidak (Intelligence Index dari Artificial Analysis), dan mahal atau murah
+harga pakainya (harga API per 1 juta token).
 
 Tugas individu mata kuliah visualisasi data. Dibuat dengan HTML, CSS,
 JavaScript, dan library [Chart.js](https://www.chartjs.org/) 4.4.7.
