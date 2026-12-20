@@ -516,7 +516,10 @@ td.model { font-weight: 600; }
 }
 .reveal.is-visible { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
-  .hero-img, @media (max-width: 640px) {
+  .hero-img { animation: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .kpi:hover, .card:hover, .insight:hover { transform: none; }
+}
   
 
 /* Strip logo berjalan + gelembung naik */
