@@ -42,7 +42,7 @@
         indexAxis: "y",
         responsive: true,
         maintainAspectRatio: false,
-        animation: false,
+        animation: { duration: 900, easing: 'easeOutQuart' },
         plugins: {
           legend: { display: false },
           tooltip: {
@@ -110,7 +110,7 @@
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        animation: false,
+        animation: { duration: 900, easing: 'easeOutQuart' },
         plugins: {
           legend: {
             position: "bottom",
@@ -168,7 +168,7 @@
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        animation: false,
+        animation: { duration: 900, easing: 'easeOutQuart' },
         interaction: { mode: "index", intersect: false },
         plugins: {
           legend: { display: false },
@@ -353,4 +353,22 @@
 
   renderCharts();
   renderTable();
+})();
+
+
+// Kartu dan bagian muncul halus saat masuk layar.
+(function () {
+  var targets = document.querySelectorAll(".kpi, .card, .insight, .method-grid > div");
+  if (!("IntersectionObserver" in window) ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  targets.forEach(function (el) { el.classList.add("reveal"); });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  targets.forEach(function (el) { io.observe(el); });
 })();
