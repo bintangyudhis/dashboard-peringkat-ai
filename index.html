@@ -26,12 +26,13 @@
 
   <main id="konten" class="wrap">
     <section class="intro">
-      <h1>Model AI frontier, Desember 2026</h1>
+      <h1>Peringkat model AI terbaik, Desember 2026</h1>
       <p class="lede">
-        Siapa yang sebenarnya paling bagus: Claude Opus, GPT, Gemini, atau DeepSeek?
-        Dashboard ini membandingkan model teratas dari dua sudut pandang yang berbeda,
-        rating preferensi manusia di LMArena dan skor benchmark Intelligence Index
-        dari Artificial Analysis, lalu menaruh harga tokennya di sebelahnya.
+        Dashboard ini menjawab satu pertanyaan: dari model AI yang ada sekarang,
+        mana yang paling bagus, dan bagus menurut ukuran apa? Datanya diambil
+        18 sampai 19 Desember 2026, lalu model-model itu dibandingkan dalam tiga hal:
+        disukai manusia atau tidak, pintar di tes benchmark atau tidak,
+        dan mahal atau murah harga pakainya.
       </p>
       <p class="source-line">
         Dataset utama:
@@ -41,26 +42,48 @@
       </p>
     </section>
 
+
+    <section class="insights explain" aria-label="Penjelasan dashboard">
+      <h2 class="section-title">Dashboard ini ngapain?</h2>
+      <div class="insight-grid">
+        <article class="insight">
+          <p class="insight-num">Datanya apa</p>
+          <h3>Dua sumber, dua cara menilai</h3>
+          <p><strong>LMArena</strong>: manusia mengadu jawaban dua model AI tanpa tahu namanya, lalu memilih yang lebih bagus. Hasilnya jadi rating, makin tinggi makin disukai. <strong>Artificial Analysis</strong>: model diuji lewat 9 tes benchmark (kerja kantoran, coding, sains, dan umum) jadi satu skor Intelligence Index, plus dicatat harga API per 1 juta token.</p>
+        </article>
+        <article class="insight">
+          <p class="insight-num">Yang dibandingkan apa</p>
+          <h3>Tiga pertanyaan, tiga chart</h3>
+          <p><strong>Bar chart</strong>: siapa paling pintar di tes, siapa paling disukai manusia, siapa paling mahal. <strong>Pie chart</strong>: perusahaan mana yang paling banyak modelnya di 50 besar. <strong>Line chart</strong>: rating model juara dari 2024 sampai 2026. Tabel di bawah merinci 12 model pilihan baris per baris.</p>
+        </article>
+        <article class="insight">
+          <p class="insight-num">AI apa saja yang masuk</p>
+          <h3>Dari GPT sampai DeepSeek</h3>
+          <p>OpenAI (GPT-6.3 Astra, GPT-6.2 Sol), Anthropic (Claude Fable, Opus, Sonnet), Google (Gemini Carbon, Neon, Helium), Meta (Muse Wonder), DeepSeek, Moonshot (Kimi), Z.ai (GLM), dan Mistral. Claude Opus memang terkenal, tapi di data ini Opus 5.5 hanya peringkat 8. Juaranya GPT-6.3 Astra menurut pilihan manusia, dan Claude Fable 5.2 menurut skor tes.</p>
+        </article>
+      </div>
+    </section>
+
     <section class="kpi-strip" aria-label="Angka kunci">
       <div class="kpi">
-        <p class="kpi-label">Peringkat 1 LMArena</p>
+        <p class="kpi-label">Paling disukai manusia</p>
         <p class="kpi-value">GPT-6.3 Astra</p>
-        <p class="kpi-note">Rating 1.549,6 dari 4.143 suara</p>
+        <p class="kpi-note">Peringkat 1 LMArena, rating 1.549,6 dari 4.143 suara</p>
       </div>
       <div class="kpi">
-        <p class="kpi-label">Intelligence Index tertinggi</p>
+        <p class="kpi-label">Skor tes tertinggi</p>
         <p class="kpi-value">62 <span class="kpi-unit">poin</span></p>
-        <p class="kpi-note">Claude Fable 5.2 (Max), indeks v5.1</p>
+        <p class="kpi-note">Claude Fable 5.2 (Max), Intelligence Index v5.1</p>
       </div>
       <div class="kpi">
-        <p class="kpi-label">Penguasaan top 50</p>
+        <p class="kpi-label">Dikuasai 3 perusahaan</p>
         <p class="kpi-value">70<span class="kpi-unit">%</span></p>
         <p class="kpi-note">35 dari 50 model milik Anthropic, Google, OpenAI</p>
       </div>
       <div class="kpi">
-        <p class="kpi-label">Model proprietary di top 100</p>
+        <p class="kpi-label">Model tertutup di top 100</p>
         <p class="kpi-value">83 <span class="kpi-unit">model</span></p>
-        <p class="kpi-note">Hanya 17 yang bukan proprietary</p>
+        <p class="kpi-note">83 dari 100 model lisensinya proprietary (tertutup)</p>
       </div>
     </section>
 
@@ -70,6 +93,7 @@
           <div>
             <p class="chart-kind">Bar Chart</p>
             <h2 id="barTitle">Skor Intelligence Index v5.1 per model</h2>
+            <p class="chart-sub">Satu chart, tiga pertanyaan. Ganti tombolnya: siapa paling pintar di tes, siapa paling disukai manusia, siapa paling mahal.</p>
           </div>
           <div class="segmented" role="group" aria-label="Pilih metrik bar chart">
             <button type="button" data-metric="aa" aria-pressed="true">Intelligence Index</button>
@@ -88,6 +112,7 @@
           <div>
             <p class="chart-kind">Pie Chart</p>
             <h2>Komposisi perusahaan di top 50</h2>
+            <p class="chart-sub">Dari 50 model peringkat teratas, berapa model milik tiap perusahaan.</p>
           </div>
         </header>
         <div class="chart-box chart-box-pie">
@@ -102,6 +127,7 @@
         <div>
           <p class="chart-kind">Line Chart</p>
           <h2>Tren rating model peringkat 1, Agustus 2024 sampai Desember 2026</h2>
+          <p class="chart-sub">Rating model juara pada tiap periode. Makin ke kanan, makin baru.</p>
         </div>
         <p class="line-delta">1.288,8 <span aria-hidden="true">&rarr;</span> 1.549,6 <span class="line-delta-note">(+260,8 poin)</span></p>
       </header>
@@ -142,6 +168,7 @@
         <div>
           <p class="chart-kind">Tabel Data</p>
           <h2>12 model pilihan dari dataset</h2>
+            <p class="chart-sub">Dari peringkat 1 sampai 66, termasuk Claude Opus dan DeepSeek, supaya bisa dibandingkan baris per baris. Cari, filter, atau urutkan sesukamu.</p>
         </div>
         <div class="table-controls">
           <label class="control">
