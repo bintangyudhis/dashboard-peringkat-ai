@@ -10,7 +10,7 @@ JavaScript, dan library [Chart.js](https://www.chartjs.org/) 4.4.7.
 
 ## Link aplikasi
 
-- Aplikasi (domain sendiri): https://data.bintangyudhis.my.id
+- Aplikasi (domain sendiri): https://visdat.bintangyudhis.my.id
 - Aplikasi (domain Vercel): https://dashboard-peringkat-ai.vercel.app
 - Repository: https://github.com/bintangyudhis/dashboard-peringkat-ai
 
@@ -122,7 +122,7 @@ tabel berarti sumber tidak mencantumkan nilai untuk varian tersebut.
 - Chart.js 4.4.7, disimpan lokal di `js/vendor/` agar dashboard tetap
   berjalan tanpa bergantung CDN
 - Font Fira Sans dan Fira Code dari Google Fonts
-- Deploy: GitHub ke Vercel, domain `data.bintangyudhis.my.id`
+- Deploy: GitHub ke Vercel, domain `visdat.bintangyudhis.my.id`
 
 ```text
 .
