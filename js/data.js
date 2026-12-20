@@ -23,6 +23,18 @@ const PROVIDER_COLORS = {
 // snapshot LMArena 18 Desember 2026. Skor AA memakai Intelligence Index v5.1.
 // Catatan varian: rating Arena Claude Opus 5.5 memakai varian High,
 // skor AA 55 memakai varian Max.
+const PROVIDER_ICONS = {
+  OpenAI: "assets/icons/openai.svg",
+  Anthropic: "assets/icons/anthropic.svg",
+  Google: "assets/icons/gemini.svg",
+  Meta: "assets/icons/meta.svg",
+  DeepSeek: "assets/icons/deepseek.svg",
+  "Moonshot AI": "assets/icons/moonshot.svg",
+  Mistral: "assets/icons/mistral.svg",
+  Xiaomi: "assets/icons/xiaomi.svg",
+  xAI: "assets/icons/xai.svg",
+};
+
 const MODELS = [
   { rank: 1, name: "GPT-6.3 Astra (Max)", provider: "OpenAI", license: "Proprietary", rating: 1549.6, votes: 4143, aa: 61, priceIn: 8, priceOut: 40 },
   { rank: 2, name: "Gemini 4 Carbon (High)", provider: "Google", license: "Proprietary", rating: 1527.0, votes: 12069, aa: 55, priceIn: 4, priceOut: 20 },
