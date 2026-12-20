@@ -568,3 +568,19 @@ td.model { font-weight: 600; }
 @media (prefers-reduced-motion: reduce) {
   .logo-track, .logo-item, .bubble { animation: none; }
 }
+
+
+/* Perbaikan strip logo: item tidak menyusut, jarak dan gulir pasti jalan */
+.logo-track {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  gap: 18px !important;
+  width: max-content !important;
+  animation: logo-scroll 30s linear infinite !important;
+}
+.logo-item {
+  flex: 0 0 58px !important;
+  width: 58px !important;
+  height: 58px !important;
+}
+.provider-icon { margin-right: 8px !important; }
