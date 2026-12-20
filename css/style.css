@@ -900,3 +900,35 @@ html[data-theme="dark"] .hero-sub { color: #bae6fd; }
     animation: none;
   }
 }
+
+
+/* HP: hero menyatu, judul di atas gambar seperti desktop */
+@media (max-width: 760px) {
+  .hero {
+    display: block;
+    height: 500px;
+    background: #7dd3fc;
+  }
+  .hero-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 72% 100%;
+  }
+  .hero::after {
+    display: block;
+    background: linear-gradient(180deg, rgba(255,255,255,0.97) 0%, rgba(255,255,255,0.92) 38%, rgba(255,255,255,0.25) 62%, rgba(255,255,255,0) 78%);
+  }
+  html[data-theme="dark"] .hero::after {
+    background: linear-gradient(180deg, rgba(11,18,32,0.97) 0%, rgba(11,18,32,0.9) 38%, rgba(11,18,32,0.2) 62%, rgba(11,18,32,0) 78%);
+  }
+  .hero-text {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 24px 22px 0;
+  }
+}
