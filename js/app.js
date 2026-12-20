@@ -17,6 +17,7 @@
   if (hasChart) {
     Chart.defaults.font.family = "'Fira Sans', system-ui, sans-serif";
     Chart.defaults.font.size = 12;
+    Chart.defaults.devicePixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
   }
 
   let barChart, pieChart, lineChart;
@@ -401,4 +402,21 @@
     }
     requestAnimationFrame(step);
   });
+})();
+
+
+// Animasi dekoratif berhenti saat tab disembunyikan atau hero keluar layar.
+(function () {
+  var hero = document.querySelector(".hero");
+  function setPaused(paused) {
+    document.documentElement.classList.toggle("anim-paused", paused);
+  }
+  document.addEventListener("visibilitychange", function () {
+    setPaused(document.hidden);
+  });
+  if (hero && "IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      if (!document.hidden) setPaused(!entries[0].isIntersecting);
+    }, { threshold: 0.02 }).observe(hero);
+  }
 })();

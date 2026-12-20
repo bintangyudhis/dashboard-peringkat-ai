@@ -672,7 +672,7 @@ body {
     radial-gradient(rgba(2, 132, 199, 0.07) 1.1px, transparent 1.2px),
     linear-gradient(180deg, #dff1fe 0%, #eef6ff 34%, #f4fbf7 100%);
   background-size: auto, auto, auto, 24px 24px, auto;
-  background-attachment: fixed;
+  background-attachment: scroll;
 }
 html[data-theme="dark"] body {
   background:
@@ -681,7 +681,7 @@ html[data-theme="dark"] body {
     radial-gradient(rgba(125, 211, 252, 0.07) 1.1px, transparent 1.2px),
     linear-gradient(180deg, #0c2d48 0%, #0b1220 55%);
   background-size: auto, auto, 24px 24px, auto;
-  background-attachment: fixed;
+  background-attachment: scroll;
 }
 .masthead {
   position: sticky;
@@ -952,3 +952,12 @@ html[data-theme="dark"] .hero-sub { color: #bae6fd; }
     background: linear-gradient(180deg, rgba(224,242,254,0.96) 0%, rgba(224,242,254,0.88) 36%, rgba(224,242,254,0.1) 60%, rgba(224,242,254,0) 74%);
   }
 }
+
+
+/* Optimasi ringan, tampilan sama: animasi berhenti saat tidak terlihat */
+.anim-paused .logo-track,
+.anim-paused .logo-item,
+.anim-paused .bubble,
+.anim-paused .hero-img,
+.anim-paused .brand-mark { animation-play-state: paused !important; }
+.card, .insight-panel, .method { content-visibility: auto; contain-intrinsic-size: auto 420px; }
