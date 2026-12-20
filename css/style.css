@@ -932,3 +932,23 @@ html[data-theme="dark"] .hero-sub { color: #bae6fd; }
     padding: 24px 22px 0;
   }
 }
+
+
+/* HP final: langit menyatu, dua robot utuh */
+@media (max-width: 760px) {
+  .hero {
+    height: 450px;
+    background: linear-gradient(180deg, #e0f2fe, #38bdf8 70%, #7dd3fc);
+  }
+  .hero-img {
+    inset: auto;
+    bottom: 0;
+    right: -62px;
+    width: 500px;
+    height: auto;
+    object-fit: initial;
+  }
+  .hero::after {
+    background: linear-gradient(180deg, rgba(224,242,254,0.96) 0%, rgba(224,242,254,0.88) 36%, rgba(224,242,254,0.1) 60%, rgba(224,242,254,0) 74%);
+  }
+}
