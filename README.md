@@ -126,26 +126,6 @@ tabel berarti sumber tidak mencantumkan nilai untuk varian tersebut.
 3. Harga output termahal 33 kali lipat yang termurah, 40 dolar berbanding
    1,20 dolar per 1 juta token, dengan selisih skor indeks 62 berbanding 38.
 
-## Cakupan data
-
-Dataset LMArena yang dipakai berisi 431 model dari 55 organisasi pada kategori
-overall. Dashboard ini tidak menampilkan semuanya, hanya potongannya: 10 model
-di bar chart, 50 teratas di pie chart, dan 12 model di tabel. Alasannya
-sederhana, 431 model dalam satu chart tidak akan terbaca.
-
-## Kesesuaian dengan ketentuan tugas
-
-- Dataset relevan dan sumbernya bisa diakses: LMArena Leaderboard Dataset di
-  Hugging Face (CC BY 4.0, tanpa login), didukung Artificial Analysis.
-- Satu halaman dashboard dengan judul sesuai topik.
-- Tiga visualisasi Chart.js: bar chart untuk membandingkan nilai antar model,
-  line chart untuk tren rating dari 2024 sampai 2026, pie chart untuk
-  proporsi perusahaan di 50 teratas.
-- Setiap chart punya judul dan label yang jelas, warna konsisten per perusahaan.
-- Tata letak rapi dan responsif, sudah diuji di desktop dan smartphone.
-- Source code di GitHub, deployment di Vercel dengan URL publik, dan tiap push
-  ke branch main otomatis deploy ulang.
-
 ## Teknologi dan struktur proyek
 
 - HTML5, CSS3, JavaScript (vanilla, tanpa framework)
