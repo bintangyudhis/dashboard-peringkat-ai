@@ -498,20 +498,6 @@ td.model { font-weight: 600; }
   from { transform: scale(1) translateX(0); }
   to { transform: scale(1.06) translateX(-1.2%); }
 }
-.hero-chip {
-  position: absolute;
-  margin: 0;
-  background: rgba(255, 255, 255, 0.92);
-  color: #0c2d48;
-  font-size: 0.85rem;
-  font-weight: 600;
-  padding: 7px 13px;
-  border-radius: 999px;
-  box-shadow: 0 4px 14px rgba(12, 45, 72, 0.18);
-  animation: chip-float 4s ease-in-out infinite;
-}
-.hero-chip-a { left: 18px; bottom: 18px; }
-.hero-chip-b { left: 18px; bottom: 62px; animation-delay: 1.4s; }
 @keyframes chip-float {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-6px); }
@@ -530,12 +516,55 @@ td.model { font-weight: 600; }
 }
 .reveal.is-visible { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
-  .hero-img, .hero-chip { animation: none; }
-  .reveal { opacity: 1; transform: none; transition: none; }
-  .kpi:hover, .card:hover, .insight:hover { transform: none; }
+  .hero-img, @media (max-width: 640px) {
+  
+
+/* Strip logo berjalan + gelembung naik */
+.logo-strip {
+  overflow: hidden;
+  margin: 0 0 22px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
-@media (max-width: 640px) {
-  .hero-chip { font-size: 0.75rem; padding: 5px 10px; }
-  .hero-chip-a { bottom: 10px; left: 10px; }
-  .hero-chip-b { bottom: 44px; left: 10px; }
+.logo-track {
+  display: flex;
+  gap: 18px;
+  width: max-content;
+  animation: logo-scroll 30s linear infinite;
+}
+.logo-strip:hover .logo-track { animation-play-state: paused; }
+@keyframes logo-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.logo-item {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  animation: chip-float 4s ease-in-out infinite;
+}
+.logo-item:nth-child(even) { animation-delay: 1.3s; }
+.logo-item img { width: 30px; height: 30px; }
+.bubble {
+  position: absolute;
+  bottom: -14px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  animation: bubble-rise 7s ease-in infinite;
+  pointer-events: none;
+}
+@keyframes bubble-rise {
+  0% { transform: translateY(0) scale(0.7); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translateY(-240px) scale(1.15); opacity: 0; }
+}
+.provider-icon { width: 18px; height: 18px; vertical-align: -3px; margin-right: 7px; }
+@media (prefers-reduced-motion: reduce) {
+  .logo-track, .logo-item, .bubble { animation: none; }
 }
