@@ -15,7 +15,7 @@
   <header class="topbar">
     <div class="wrap topbar-inner">
       <p class="topbar-note">Tugas Visualisasi Data &middot; data per 18 sampai 19 Desember 2026</p>
-      <button id="themeToggle" class="theme-toggle" type="button" aria-pressed="false">Mode gelap</button>
+      <button id="themeToggle" class="theme-toggle" type="button" aria-pressed="false"><span id="themeToggleLabel">Mode gelap</span></button>
     </div>
   </header>
 
@@ -96,7 +96,7 @@
         </label>
         <label>
           Perusahaan
-          <select id="orgFilter">
+          <select id="providerSelect">
             <option value="">Semua perusahaan</option>
           </select>
         </label>
@@ -124,9 +124,9 @@
               <th scope="col" class="num">Harga per 1 jt token</th>
             </tr>
           </thead>
-          <tbody id="tableBody"></tbody>
+          <tbody id="modelTableBody"></tbody>
         </table>
-        <p class="empty-state" id="emptyState" hidden>Tidak ada model yang cocok. Coba kata kunci lain.</p>
+        <p class="empty-state" id="tableEmpty" hidden>Tidak ada model yang cocok. Coba kata kunci lain.</p>
       </div>
       <p class="chart-note"><span id="tableCount"></span> Rating dan suara dari LMArena snapshot 18 Desember 2026, skor tes dan harga dari Artificial Analysis. Tanda strip artinya sumbernya tidak mencantumkan nilai untuk varian itu. Data tabelnya juga ada sebagai <a href="data/dataset.csv" download>dataset.csv</a>.</p>
     </section>
